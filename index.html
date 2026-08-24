@@ -36,7 +36,6 @@
             font-family: 'Poppins', sans-serif;
         }
 
-        /* --- CONTENEUR TÉLÉPHONE --- */
         #phone-container {
             width: 100%;
             max-width: 390px;
@@ -64,7 +63,6 @@
             z-index: 100;
         }
 
-        /* --- EN-TÊTE --- */
         header {
             background-color: var(--surface);
             color: var(--primary);
@@ -87,7 +85,6 @@
             border-radius: 2px;
         }
 
-        /* --- PAGES --- */
         .page {
             flex-grow: 1;
             overflow-y: auto;
@@ -120,7 +117,6 @@
             line-height: 1.5;
         }
 
-        /* --- CARTE DES VINS --- */
         .wine-item {
             background: var(--surface);
             padding: 15px;
@@ -157,7 +153,6 @@
         .wine-price { background-color: var(--primary-light); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.9em; font-weight: 600; }
         .wine-desc { color: var(--text-muted); font-size: 0.85em; }
 
-        /* --- FORMULAIRE & SIMULATION --- */
         .map-container {
             width: 100%;
             height: 180px;
@@ -190,7 +185,6 @@
         button.submit-btn { width: 100%; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--surface); padding: 16px; border: none; border-radius: 12px; font-size: 1.1em; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(92, 22, 46, 0.4); transition: all 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; }
         button.submit-btn:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(92, 22, 46, 0.4); }
 
-        /* --- ÉQUIPE --- */
         .team-grid { display: grid; gap: 15px; }
         .team-member { background: var(--surface); padding: 15px; border-radius: 16px; display: flex; align-items: center; gap: 15px; box-shadow: var(--shadow); opacity: 0; animation: slideUpFade 0.5s ease forwards; }
         .team-member:nth-child(1) { animation-delay: 0.1s; }
@@ -200,7 +194,6 @@
         .team-info h3 { color: var(--primary); margin-bottom: 2px; font-size: 1.1em; }
         .team-info span { color: var(--secondary); font-size: 0.9em; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
 
-        /* --- FOOTER CRÉDITS --- */
         .app-footer {
             text-align: center;
             font-size: 0.75em;
@@ -211,14 +204,12 @@
             font-family: 'Poppins', sans-serif;
         }
 
-        /* --- NAVBAR BAS --- */
         .bottom-nav { position: absolute; bottom: 0; width: 100%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); display: flex; justify-content: space-around; padding: 15px 0 25px; border-top: 1px solid rgba(0,0,0,0.05); z-index: 20; }
         .nav-btn { background: none; border: none; color: #A0A0A0; font-size: 0.8em; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 30%; transition: all 0.3s; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 500; }
         .nav-btn i { font-size: 1.6em; transition: transform 0.3s, color 0.3s; }
         .nav-btn.active { color: var(--primary); }
         .nav-btn.active i { transform: translateY(-3px); color: var(--primary); text-shadow: 0 4px 10px rgba(92, 22, 46, 0.3); }
 
-        /* --- MODALES --- */
         .modal {
             display: none;
             position: absolute;
@@ -258,7 +249,6 @@
     <div class="notch"></div>
     <header>Domaine Debrau</header>
 
-    <!-- PAGE 1 : ACCUEIL -->
     <div id="accueil" class="page active">
         <h2>L'Excellence Viticole</h2>
         <p class="subtitle">Cultivés avec passion dans la région de Los Santos, nos vins allient tradition et prestige pour ravir les palais les plus exigeants.</p>
@@ -320,7 +310,6 @@
         </div>
     </div>
 
-    <!-- PAGE 2 : SIMULATION & COMMANDE -->
     <div id="simulation" class="page">
         <h2>Passer Commande</h2>
         <p class="subtitle">Sélectionnez vos bouteilles et votre zone de livraison.</p>
@@ -371,7 +360,6 @@
         </form>
     </div>
 
-    <!-- PAGE 3 : NOTRE ÉQUIPE -->
     <div id="equipe" class="page">
         <h2>La Famille Debrau</h2>
         <p class="subtitle">Le savoir-faire de notre vignoble repose sur le dévouement de nos artisans.</p>
@@ -386,14 +374,12 @@
         </div>
     </div>
 
-    <!-- NAV BAS -->
     <div class="bottom-nav">
         <button class="nav-btn active" onclick="switchPage('accueil', this)"><i class="fas fa-home"></i>Accueil</button>
         <button class="nav-btn" onclick="switchPage('simulation', this)"><i class="fas fa-shopping-cart"></i>Commande</button>
         <button class="nav-btn" onclick="switchPage('equipe', this)"><i class="fas fa-users"></i>Équipe</button>
     </div>
 
-    <!-- --- MODALES --- -->
     <div id="modal-viewer" class="modal">
         <h3 id="modal-title-display" class="modal-title-text">Titre</h3>
         <img id="modal-img-display" src="" alt="Aperçu">
@@ -462,7 +448,6 @@
         document.getElementById(pageId).scrollTop = 0;
     }
 
-    // LISTE DES PRIX MISE A JOUR
     const prices = { 
         vin: 200, 
         champagne: 220, 
@@ -474,7 +459,6 @@
     let currentTotal = 0;
 
     function calculateTotal() {
-        // NOUVEAUX IDS ICI
         const qtyVin = parseInt(document.getElementById('qty-Vin').value) || 0;
         const qtyChampagne = parseInt(document.getElementById('qty-Champagne').value) || 0;
         const qtyMillesime = parseInt(document.getElementById('qty-Millésime').value) || 0;
@@ -505,8 +489,7 @@
     document.getElementById('orderForm').addEventListener('submit', function(e) {
         e.preventDefault();
 
-        const webhookUrl = "https://discord.com/api/webhooks/1541575554606563428/R047nR0fO8oHMu-2ETsiAkBcoLrdHKd-ZCK0XYkyFt9gw3VMo8MW6VCBiPIjF4rV9V0X"; // ⚠️ A REMPLACER
-
+        const webhookUrl = "https://discord.com/api/webhooks/1541575554606563428/R047nR0fO8oHMu-2ETsiAkBcoLrdHKd-ZCK0XYkyFt9gw3VMo8MW6VCBiPIjF4rV9V0X";
         if (currentTotal === 0) {
             alert("Votre panier est vide !");
             return;
@@ -525,7 +508,6 @@
 
         let orderDetails = "";
         
-        // NOUVEAUX IDS ICI EGALEMENT POUR LE WEBHOOK
         const qVin = document.getElementById('qty-Vin').value;
         const qChampagne = document.getElementById('qty-Champagne').value;
         const qMillesime = document.getElementById('qty-Millésime').value;
