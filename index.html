@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domaine Debrau - App</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+        :root {
+            --primary: #5C162E;
+            --primary-light: #8B2645;
+            --secondary: #D4AF37;
+            --bg-color: #F8F5F0;
+            --surface: #FFFFFF;
+            --text-dark: #2C3E50;
+            --text-muted: #7F8C8D;
+            --shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #121212;
+            background-image: radial-gradient(circle at center, #2a2a2a 0%, #121212 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- CONTENEUR TÉLÉPHONE --- */
+        #phone-container {
+            width: 100%;
+            max-width: 390px;
+            height: 100%;
+            max-height: 844px;
+            background-color: var(--bg-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 40px;
+            box-shadow: 0 0 0 10px #333, 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background-color: #333;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 100;
+        }
+
+        /* --- EN-TÊTE --- */
+        header {
+            background-color: var(--surface);
+            color: var(--primary);
+            text-align: center;
+            padding: 40px 20px 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6em;
+            font-weight: 700;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+
+        header::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary);
+            margin: 5px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- PAGES --- */
+        .page {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: none;
+            padding-bottom: 90px;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeSlideIn 0.4s cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* --- CARTE DES VINS --- */
+        .wine-item {
+            background: var(--surface);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: slideUpFade 0.5s ease forwards;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .wine-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .wine-item:nth-child(2) { animation-delay: 0.1s; }
+        .wine-item:nth-child(3) { animation-delay: 0.2s; }
+        .wine-item:nth-child(4) { animation-delay: 0.3s; }
+        .wine-item:nth-child(5) { animation-delay: 0.4s; }
+        .wine-item:nth-child(6) { animation-delay: 0.5s; }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wine-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .wine-title { color: var(--primary); font-weight: 600; font-size: 1.1em; }
+        .wine-price { background-color: var(--primary-light); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.9em; font-weight: 600; }
+        .wine-desc { color: var(--text-muted); font-size: 0.85em; }
+
+        /* --- FORMULAIRE & SIMULATION --- */
+        .map-container {
+            width: 100%;
+            height: 180px;
+            background-color: #ddd;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .map-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 3s ease; }
+        .map-container:hover img { transform: scale(1.1); }
+        .map-badge { position: absolute; bottom: 10px; left: 10px; background: rgba(92, 22, 46, 0.9); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8em; backdrop-filter: blur(5px); }
+        .map-badge-click { position: absolute; top: 10px; right: 10px; background: rgba(0, 0, 0, 0.6); color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.7em; backdrop-filter: blur(5px); }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--primary); font-weight: 500; font-size: 0.9em; }
+        .form-group input, .form-group select { width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 12px; background: var(--surface); font-family: 'Poppins', sans-serif; transition: all 0.3s; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2); outline: none; }
+
+        .qty-row { display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 10px 15px; border-radius: 12px; margin-bottom: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .qty-row input { width: 60px; padding: 5px; text-align: center; border-radius: 8px; }
+        
+        .total-price { font-family: 'Playfair Display', serif; font-size: 1.4em; color: var(--primary); text-align: right; margin: 20px 0; background: var(--surface); padding: 15px; border-radius: 12px; border-left: 5px solid var(--secondary); box-shadow: var(--shadow); transition: transform 0.2s; }
+        .total-price.pulse { animation: pulse 0.3s ease; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        button.submit-btn { width: 100%; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--surface); padding: 16px; border: none; border-radius: 12px; font-size: 1.1em; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(92, 22, 46, 0.4); transition: all 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        button.submit-btn:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(92, 22, 46, 0.4); }
+
+        /* --- ÉQUIPE --- */
+        .team-grid { display: grid; gap: 15px; }
+        .team-member { background: var(--surface); padding: 15px; border-radius: 16px; display: flex; align-items: center; gap: 15px; box-shadow: var(--shadow); opacity: 0; animation: slideUpFade 0.5s ease forwards; }
+        .team-member:nth-child(1) { animation-delay: 0.1s; }
+        .team-member:nth-child(2) { animation-delay: 0.2s; }
+        .team-member:nth-child(3) { animation-delay: 0.3s; }
+        .avatar { width: 60px; height: 60px; background: var(--primary-light); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: var(--secondary); font-size: 1.5em; border: 2px solid var(--secondary); }
+        .team-info h3 { color: var(--primary); margin-bottom: 2px; font-size: 1.1em; }
+        .team-info span { color: var(--secondary); font-size: 0.9em; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- FOOTER CRÉDITS --- */
+        .app-footer {
+            text-align: center;
+            font-size: 0.75em;
+            color: var(--text-muted);
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- NAVBAR BAS --- */
+        .bottom-nav { position: absolute; bottom: 0; width: 100%; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); display: flex; justify-content: space-around; padding: 15px 0 25px; border-top: 1px solid rgba(0,0,0,0.05); z-index: 20; }
+        .nav-btn { background: none; border: none; color: #A0A0A0; font-size: 0.8em; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 30%; transition: all 0.3s; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 500; }
+        .nav-btn i { font-size: 1.6em; transition: transform 0.3s, color 0.3s; }
+        .nav-btn.active { color: var(--primary); }
+        .nav-btn.active i { transform: translateY(-3px); color: var(--primary); text-shadow: 0 4px 10px rgba(92, 22, 46, 0.3); }
+
+        /* --- MODALES --- */
+        .modal {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+        .modal.show { display: flex; opacity: 1; }
+        
+        .modal img { max-width: 100%; max-height: 60%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px; object-fit: contain; }
+        .modal-title-text { font-family: 'Playfair Display', serif; color: white; font-size: 1.5em; margin-bottom: 15px; text-align: center;}
+        .close-modal-btn { background: var(--primary); color: white; border: none; padding: 10px 25px; border-radius: 20px; font-size: 1em; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        
+        .notify-content { background: var(--surface); padding: 35px 25px; border-radius: 25px; text-align: center; transform: scale(0.7); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 15px 35px rgba(0,0,0,0.3); width: 85%; }
+        .modal.show .notify-content { transform: scale(1); }
+        .notify-icon { font-size: 4.5em; margin-bottom: 15px; }
+        .notify-success { color: #2ecc71; animation: popIn 0.5s ease; }
+        .notify-error { color: #e74c3c; animation: shake 0.5s ease; }
+        
+        @keyframes popIn { 0% { transform: scale(0); } 80% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-10px);} 75% {transform: translateX(10px);} }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(92, 22, 46, 0.3); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="phone-container">
+    <div class="notch"></div>
+    <header>Domaine Debrau</header>
+
+    <!-- PAGE 1 : ACCUEIL -->
+    <div id="accueil" class="page active">
+        <h2>L'Excellence Viticole</h2>
+        <p class="subtitle">Cultivés avec passion dans la région de Los Santos, nos vins allient tradition et prestige pour ravir les palais les plus exigeants.</p>
+        
+        <h2>Notre Carte</h2>
+        
+        <div class="wine-item" onclick="openImage('vin.png', 'Vin')">
+            <div class="wine-header">
+                <span class="wine-title">Vin</span>
+                <span class="wine-price">200$</span>
+            </div>
+            <div class="wine-desc">Notre cuvée de tous les jours, souple et fruitée. Le compagnon idéal des repas au bar comme en soirée privée.</div>
+            <b>Degré : 12,5 % | Garde : 2 à 3 ans</b>
+        </div>
+        
+        <div class="wine-item" onclick="openImage('champagne.png', 'Champagne')">
+            <div class="wine-header">
+                <span class="wine-title">Champagne</span>
+                <span class="wine-price">220$</span>
+            </div>
+            <div class="wine-desc">Bulles fines et nerveuses, élaborées en méthode traditionnelle. Parfait pour célébrer les grands contrats.</div>
+            <b>Degré : 12 % | Garde : 3 à 5 ans</b>
+        </div>
+        
+        <div class="wine-item" onclick="openImage('millesime.png', 'Millésime')">
+            <div class="wine-header">
+                <span class="wine-title">Millésime</span>
+                <span class="wine-price">300$</span>
+            </div>
+            <div class="wine-desc">Issu d'une seule année exceptionnelle, élevé patiemment en cave. Structure ample et arômes tertiaires.</div>
+            <b>Degré : 14 % | Garde : 8 à 12 ans</b>
+        </div>
+        
+        <div class="wine-item" onclick="openImage('cru.png', 'Grand Cru')">
+            <div class="wine-header">
+                <span class="wine-title">Grand Cru</span>
+                <span class="wine-price">500$</span>
+            </div>
+            <div class="wine-desc">La pièce maîtresse du Maître de Chai. Sélection parcellaire, élevage en fût de chêne neuf, cire scellée à la main.</div>
+            <b>Degré : 14,5 % | Garde : 15 ans et plus</b>
+        </div>
+
+        <div class="wine-item" onclick="openImage('marc.png', 'Marc de raisin')">
+            <div class="wine-header">
+                <span class="wine-title">Marc de raisin</span>
+                <span class="wine-price">150$</span>
+            </div>
+            <div class="wine-desc">Distillat de marc de nos vendanges, puissant et parfumé. À servir en fin de repas ou à travailler en cocktail.</div>
+            <b>Degré : 42 % | Garde : Indéfinie</b>
+        </div>
+
+        <div class="wine-item" onclick="openImage('liqueur.png', 'Liqueur de vin')">
+            <div class="wine-header">
+                <span class="wine-title">Liqueur de vin</span>
+                <span class="wine-price">400$</span>
+            </div>
+            <div class="wine-desc">Liqueur onctueuse et rubis, macérée sur nos meilleurs raisins. Rare, produite en très petites quantités.</div>
+            <b>Degré : 18 % | Garde : 5 à 8 ans</b>
+        </div>
+    </div>
+
+    <!-- PAGE 2 : SIMULATION & COMMANDE -->
+    <div id="simulation" class="page">
+        <h2>Passer Commande</h2>
+        <p class="subtitle">Sélectionnez vos bouteilles et votre zone de livraison.</p>
+        
+        <div class="map-container" onclick="openImage('map.png', 'Carte des Livraisons')">
+            <img src="map.png" alt="Carte des zones de livraison">
+            <span class="map-badge"><i class="fas fa-map-marker-alt"></i> Secteurs</span>
+            <span class="map-badge-click"><i class="fas fa-search-plus"></i> Agrandir</span>
+        </div>
+
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="zone"><i class="fas fa-truck"></i> Zone de Livraison</label>
+                <select id="zone" onchange="calculateTotal()">
+                    <option value="0.10">🔵 Bleu : Centre & Nord/Ouest LS (+10%)</option>
+                    <option value="0.05">🔴 Rouge : Sud/Est LS & Vespucci (+5%)</option>
+                    <option value="0.05">🟤 Marron : LSIA, Port & Sud (+5%)</option>
+                    <option value="0.08">🟠 Orange : Côte ouest (Chumash...) (+8%)</option>
+                    <option value="0.12">🟢 Vert: Vinewood (+12%)</option>
+                    <option value="0.15">🟡 Jaune : Rockford hill (+15%)</option>
+                    <option value="-0.10">⛰️ Nord : Étendues nord (-10%)</option>
+                    <option value="-0.12">🏡 Villas : Villas près (-12%)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-wine-bottle"></i> Vos Boissons (Quantités)</label>
+                <div class="qty-row"><span>Vin <small>(200$)</small></span><input type="number" id="qty-Vin" min="0" value="0" oninput="calculateTotal()"></div>
+                <div class="qty-row"><span>Champagne <small>(220$)</small></span><input type="number" id="qty-Champagne" min="0" value="0" oninput="calculateTotal()"></div>
+                <div class="qty-row"><span>Millésime <small>(300$)</small></span><input type="number" id="qty-Millésime" min="0" value="0" oninput="calculateTotal()"></div>
+                <div class="qty-row"><span>Grand Cru <small>(500$)</small></span><input type="number" id="qty-Cru" min="0" value="0" oninput="calculateTotal()"></div>
+                <div class="qty-row"><span>Marc de raisin <small>(150$)</small></span><input type="number" id="qty-Marc" min="0" value="0" oninput="calculateTotal()"></div>
+                <div class="qty-row"><span>Liqueur de vin <small>(400$)</small></span><input type="number" id="qty-Liqueur" min="0" value="0" oninput="calculateTotal()"></div>
+            </div>
+
+            <div class="total-price" id="display-total">Total : 0$</div>
+
+            <div class="form-group">
+                <label for="prenom"><i class="fas fa-user"></i> Informations Client</label>
+                <input type="text" id="prenom" placeholder="Prénom" style="margin-bottom: 8px;" required>
+                <input type="text" id="nom" placeholder="Nom de famille" style="margin-bottom: 8px;" required>
+                <input type="tel" id="tel" placeholder="N° de Téléphone" required>
+            </div>
+
+            <button type="submit" class="submit-btn" id="btn-submit">
+                <i class="fas fa-paper-plane"></i> Confirmer la Commande
+            </button>
+        </form>
+    </div>
+
+    <!-- PAGE 3 : NOTRE ÉQUIPE -->
+    <div id="equipe" class="page">
+        <h2>La Famille Debrau</h2>
+        <p class="subtitle">Le savoir-faire de notre vignoble repose sur le dévouement de nos artisans.</p>
+        <div class="team-grid">
+            <div class="team-member"><div class="avatar"><i class="fas fa-user-tie"></i></div><div class="team-info"><h3>Paul Debrau</h3><span>Patron</span></div></div>
+            <div class="team-member"><div class="avatar"><i class="fas fa-user-tie"></i></div><div class="team-info"><h3>Paulin Debrau</h3><span>Co-Patron</span></div></div>
+            <div class="team-member"><div class="avatar"><i class="fas fa-wine-glass-alt"></i></div><div class="team-info"><h3>Jacky Debrau</h3><span>Maître de Chai</span></div></div>
+        </div>
+
+        <div class="app-footer">
+            Horizon RP Tous droits réservés.<br>Fait par faxx.
+        </div>
+    </div>
+
+    <!-- NAV BAS -->
+    <div class="bottom-nav">
+        <button class="nav-btn active" onclick="switchPage('accueil', this)"><i class="fas fa-home"></i>Accueil</button>
+        <button class="nav-btn" onclick="switchPage('simulation', this)"><i class="fas fa-shopping-cart"></i>Commande</button>
+        <button class="nav-btn" onclick="switchPage('equipe', this)"><i class="fas fa-users"></i>Équipe</button>
+    </div>
+
+    <!-- --- MODALES --- -->
+    <div id="modal-viewer" class="modal">
+        <h3 id="modal-title-display" class="modal-title-text">Titre</h3>
+        <img id="modal-img-display" src="" alt="Aperçu">
+        <button class="close-modal-btn" onclick="closeModal('modal-viewer')"><i class="fas fa-times"></i> Fermer</button>
+    </div>
+
+    <div id="modal-notify" class="modal">
+        <div class="notify-content">
+            <div id="notify-icon-display" class="notify-icon"></div>
+            <h3 id="notify-title-display" style="color: var(--primary); font-size: 1.4em; margin-bottom: 5px;"></h3>
+            <p id="notify-msg-display" style="color: var(--text-muted); font-size: 0.9em;"></p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function openImage(imgSrc, title) {
+        document.getElementById('modal-img-display').src = imgSrc;
+        document.getElementById('modal-title-display').innerText = title;
+        const modal = document.getElementById('modal-viewer');
+        modal.style.display = 'flex';
+        setTimeout(() => modal.classList.add('show'), 10);
+    }
+
+    function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        modal.classList.remove('show');
+        setTimeout(() => modal.style.display = 'none', 300);
+    }
+
+    function showNotification(type) {
+        const modal = document.getElementById('modal-notify');
+        const icon = document.getElementById('notify-icon-display');
+        const title = document.getElementById('notify-title-display');
+        const msg = document.getElementById('notify-msg-display');
+
+        if(type === 'success') {
+            icon.innerHTML = '<i class="fas fa-check-circle notify-success"></i>';
+            title.innerText = 'Commande Envoyée !';
+            msg.innerText = 'Le vignoble a bien reçu votre demande.';
+        } else {
+            icon.innerHTML = '<i class="fas fa-times-circle notify-error"></i>';
+            title.innerText = 'Échec de l\'envoi';
+            msg.innerText = 'Impossible de contacter le vignoble. Réessayez.';
+        }
+
+        modal.style.display = 'flex';
+        setTimeout(() => modal.classList.add('show'), 10);
+
+        setTimeout(() => {
+            closeModal('modal-notify');
+            if(type === 'success') {
+                document.getElementById('orderForm').reset();
+                calculateTotal();
+                switchPage('accueil', document.querySelectorAll('.nav-btn')[0]);
+            }
+        }, 2500);
+    }
+
+    function switchPage(pageId, btnElement) {
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        btnElement.classList.add('active');
+        document.getElementById(pageId).scrollTop = 0;
+    }
+
+    // LISTE DES PRIX MISE A JOUR
+    const prices = { 
+        vin: 200, 
+        champagne: 220, 
+        millesime: 300, 
+        cru: 500, 
+        marc: 150, 
+        liqueur: 400 
+    };
+    let currentTotal = 0;
+
+    function calculateTotal() {
+        // NOUVEAUX IDS ICI
+        const qtyVin = parseInt(document.getElementById('qty-Vin').value) || 0;
+        const qtyChampagne = parseInt(document.getElementById('qty-Champagne').value) || 0;
+        const qtyMillesime = parseInt(document.getElementById('qty-Millésime').value) || 0;
+        const qtyCru = parseInt(document.getElementById('qty-Cru').value) || 0;
+        const qtyMarc = parseInt(document.getElementById('qty-Marc').value) || 0;
+        const qtyLiqueur = parseInt(document.getElementById('qty-Liqueur').value) || 0;
+
+        const basePrice = (qtyVin * prices.vin) + 
+                          (qtyChampagne * prices.champagne) + 
+                          (qtyMillesime * prices.millesime) + 
+                          (qtyCru * prices.cru) + 
+                          (qtyMarc * prices.marc) + 
+                          (qtyLiqueur * prices.liqueur);
+                          
+        const taxRate = parseFloat(document.getElementById('zone').value);
+        const finalPrice = basePrice + (basePrice * taxRate);
+        
+        if(currentTotal !== finalPrice) {
+            const totalElement = document.getElementById('display-total');
+            totalElement.classList.remove('pulse');
+            void totalElement.offsetWidth;
+            totalElement.classList.add('pulse');
+        }
+        currentTotal = finalPrice;
+        document.getElementById('display-total').innerText = `Total : ${finalPrice.toFixed(0)}$`;
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const webhookUrl = "TON_LIEN_WEBHOOK_ICI"; // ⚠️ A REMPLACER
+
+        if (currentTotal === 0) {
+            alert("Votre panier est vide !");
+            return;
+        }
+
+        const btnSubmit = document.getElementById('btn-submit');
+        const btnOriginalText = btnSubmit.innerHTML;
+        btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Traitement...';
+        btnSubmit.disabled = true;
+
+        const prenom = document.getElementById('prenom').value;
+        const nom = document.getElementById('nom').value;
+        const tel = document.getElementById('tel').value;
+        const zoneSelect = document.getElementById('zone');
+        const zoneName = zoneSelect.options[zoneSelect.selectedIndex].text;
+
+        let orderDetails = "";
+        
+        // NOUVEAUX IDS ICI EGALEMENT POUR LE WEBHOOK
+        const qVin = document.getElementById('qty-Vin').value;
+        const qChampagne = document.getElementById('qty-Champagne').value;
+        const qMillesime = document.getElementById('qty-Millésime').value;
+        const qCru = document.getElementById('qty-Cru').value;
+        const qMarc = document.getElementById('qty-Marc').value;
+        const qLiqueur = document.getElementById('qty-Liqueur').value;
+
+        if(qVin > 0) orderDetails += `🍷 ${qVin}x Vin\n`;
+        if(qChampagne > 0) orderDetails += `🍾 ${qChampagne}x Champagne\n`;
+        if(qMillesime > 0) orderDetails += `🍷 ${qMillesime}x Millésime\n`;
+        if(qCru > 0) orderDetails += `🍷 ${qCru}x Grand Cru\n`;
+        if(qMarc > 0) orderDetails += `🥃 ${qMarc}x Marc de raisin\n`;
+        if(qLiqueur > 0) orderDetails += `🍸 ${qLiqueur}x Liqueur de vin\n`;
+
+        const payload = {
+            username: "App Domaine Debrau",
+            embeds: [{
+                title: "🍇 Nouvelle Commande en ligne",
+                color: 6035038,
+                fields: [
+                    { name: "👤 Client", value: `${prenom} ${nom}`, inline: true },
+                    { name: "📞 Téléphone", value: tel, inline: true },
+                    { name: "📍 Zone", value: zoneName, inline: false },
+                    { name: "🛒 Contenu", value: orderDetails, inline: false },
+                    { name: "💵 Montant", value: `**${currentTotal.toFixed(0)}$**`, inline: false }
+                ],
+                footer: { text: "Domaine Debrau • Commande App" },
+                timestamp: new Date().toISOString()
+            }]
+        };
+
+        fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(response => {
+            if(response.ok) {
+                showNotification('success');
+            } else {
+                showNotification('error');
+            }
+        })
+        .catch(error => {
+            showNotification('error');
+        })
+        .finally(() => {
+            btnSubmit.innerHTML = btnOriginalText;
+            btnSubmit.disabled = false;
+        });
+    });
+</script>
+
+</body>
+</html>
